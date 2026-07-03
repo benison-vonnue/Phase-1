@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Infinite Scroll Blog Feed</title>
+    <style>
+      *,
+      *::after,
+      *::before {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      h1 {
+        text-align: center;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1fr;
+        margin-top: 4px;
+        place-content: center;
+        margin-left: 20px;
+        margin-right: 20px;
+      }
+
+      main div {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 400px;
+      }
+      .loader {
+        border: 16px solid #f3f3f3;
+        border-radius: 50%;
+        border-top: 16px solid #3498db;
+        width: 120px;
+        height: 120px;
+        -webkit-animation: spin 2s linear infinite; /* Safari */
+        animation: spin 2s linear infinite;
+      }
+      .loader-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* Safari */
+      @-webkit-keyframes spin {
+        0% {
+          -webkit-transform: rotate(0deg);
+        }
+        100% {
+          -webkit-transform: rotate(360deg);
+        }
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      .none {
+        display: none;
+      }
+      .error {
+        color: red;
+        text-align: center;
+      }
+    </style>
+    <script src="scroll.js" defer></script>
+  </head>
+  <body>
+    <header><h1>Post</h1></header>
+    <main></main>
+    <div class="loader-container none"><div class="loader"></div></div>
+    <div class="error none">
+      <h1>Error</h1>
+      <p></p>
+      <button>Retry</button>
+    </div>
+    <footer class="none"><h2>End of Feed</h2></footer>
+  </body>
+</html>

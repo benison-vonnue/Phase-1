@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub Profile Viewer</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+      *,
+      *::after,
+      *::before {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins";
+      }
+
+      header {
+        background-color: #25292e;
+        padding: 20px 40p;
+        display: flex;
+      }
+
+      header > .input-container {
+        width: 60vw;
+        margin-left: auto;
+        margin-right: auto;
+        display: flex;
+        padding: 8px 0;
+        gap: 10px;
+      }
+
+      header > .input-container > input {
+        padding: 8px 4px;
+        height: 40px;
+        flex: 1;
+        font-size: 20px;
+        border-radius: 8px;
+      }
+
+      header > .input-container > button {
+        padding: 8px 4px;
+        border: 1px white solid;
+        font-size: 16px;
+        color: white;
+        background-color: transparent;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      main {
+        width: 60vw;
+        height: calc(100vh - 56px);
+        margin-left: auto;
+        margin-right: auto;
+        padding-top: 40px;
+      }
+
+      .none {
+        display: none !important;
+      }
+
+      .user {
+        display: flex;
+        gap: 40px;
+      }
+
+      .user > img {
+        width: 350px;
+        border-radius: 50%;
+      }
+
+      .user-content {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .user-content .name {
+        font-size: 50px;
+      }
+
+      .user-content .bio {
+        font-size: 20px;
+      }
+
+      .user-content .location {
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .user-content .connections {
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        color: #000000aa;
+      }
+      .followers,
+      .following {
+        display: flex;
+        gap: 4px;
+      }
+
+      .followers > span,
+      .following > span {
+        color: #000;
+      }
+
+      .repos {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        padding-top: 40px;
+      }
+
+      .repo {
+        min-height: 150px;
+        padding: 10px;
+        border: 1px #000000aa solid;
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 8px;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .header a {
+        text-decoration: none;
+        color: #000;
+      }
+
+      .header a:hover {
+        text-decoration: underline;
+        color: #0969da;
+      }
+
+      .description {
+        font-size: 12px;
+        line-clamp: 4;
+        -webkit-line-clamp: 4;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .repo-details {
+        display: flex;
+        justify-content: space-between;
+        margin-top: auto;
+      }
+
+      .language {
+        font-size: 12px;
+        padding: 4px;
+        border: 1px solid #00000099;
+        border-radius: 9999px;
+      }
+
+      .stars {
+        font-size: 12px;
+        display: flex;
+        gap: 4px;
+        align-items: center;
+      }
+      .error {
+        height: calc(100vh - 56px);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        justify-content: center;
+        align-items: center;
+      }
+      .error-code {
+        font-size: 200px;
+        color: #ff0000aa;
+        text-align: center;
+      }
+      .error-message {
+        font-size: 30px;
+      }
+    </style>
+    <script src="github.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="input-container">
+        <input type="text" id="user-input" name="user-input" />
+        <button>Search</button>
+      </div>
+    </header>
+    <main class="none">
+      <section class="user">
+        <img src="" alt="" />
+        <div class="user-content">
+          <h2 class="name"></h2>
+          <p class="bio"></p>
+          <p class="location">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="currentColor"
+              class="bi bi-geo-alt"
+              viewBox="0 0 16 16"
+            >
+              <path
+                d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A32 32 0 0 1 8 14.58a32 32 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10"
+              />
+              <path
+                d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4m0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6"
+              />
+            </svg>
+            <span></span>
+          </p>
+          <div class="connections">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="black"
+              class="bi bi-people"
+              viewBox="0 0 16 16"
+            >
+              <path
+                d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1L7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002-.014.002zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6.936 9.28a6 6 0 0 0-1.23-.247A7 7 0 0 0 5 9c-4 0-5 3-5 4q0 1 1 1h4.216A2.24 2.24 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816M4.92 10A5.5 5.5 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4"
+              />
+            </svg>
+            <p class="followers"><span></span>followers</p>
+            <p class="following"><span></span>following</p>
+          </div>
+        </div>
+      </section>
+      <section class="repos"></section>
+    </main>
+    <section class="error none">
+      <h2 class="error-code"></h2>
+      <h4 class="error-message"></h4>
+    </section>
+    <div class="repo none">
+      <div class="header">
+        <svg
+          height="16"
+          viewBox="0 0 16 16"
+          version="1.1"
+          width="16"
+          data-view-component="true"
+        >
+          <path
+            d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"
+          ></path>
+        </svg>
+        <a href="">Repo Name</a>
+      </div>
+      <div class="description">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit ea,
+        reprehenderit officia nesciunt qui voluptas doloremque culpa accusamus,
+        harum alias nisi necessitatibus praesentium quia iusto soluta. Unde
+        delectus aspernatur deserunt!
+      </div>
+      <div class="repo-details">
+        <span class="language">PHP</span>
+        <p class="stars">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            fill="currentColor"
+            class="bi bi-star"
+            viewBox="0 0 16 16"
+          >
+            <path
+              d="M2.866 14.85c-.078.444.36.791.746.593l4.39-2.256 4.389 2.256c.386.198.824-.149.746-.592l-.83-4.73 3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696L8.465.792a.513.513 0 0 0-.927 0L5.354 5.12l-4.898.696c-.441.062-.612.636-.283.95l3.523 3.356-.83 4.73zm4.905-2.767-3.686 1.894.694-3.957a.56.56 0 0 0-.163-.505L1.71 6.745l4.052-.576a.53.53 0 0 0 .393-.288L8 2.223l1.847 3.658a.53.53 0 0 0 .393.288l4.052.575-2.906 2.77a.56.56 0 0 0-.163.506l.694 3.957-3.686-1.894a.5.5 0 0 0-.461 0z"
+            />
+          </svg>
+          <span>5</span>
+          stars
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
