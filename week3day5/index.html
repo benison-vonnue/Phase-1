@@ -50,7 +50,7 @@
       </nav>
       <nav class="nav-mobile">
         <div class="btn-container">
-          <button class="hamburger">
+          <button class="hamburger" tabindex="-1">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -70,20 +70,22 @@
         <div class="nav-container">
           <ul>
             <li aria-current="page" class="nav-links">
-              <a href="index.html">Home</a>
+              <a href="index.html" tabindex="-1">Home</a>
             </li>
             <li class="nav-links">
-              <a href="about.html">About</a>
+              <a href="about.html" tabindex="-1">About</a>
             </li>
             <li class="nav-links">
-              <a href="services.html">Services</a>
+              <a href="services.html" tabindex="-1">Services</a>
             </li>
-            <li class="nav-links"><a href="team.html">Team</a></li>
             <li class="nav-links">
-              <a href="contact.html">Contact</a>
+              <a href="team.html" tabindex="-1">Team</a>
+            </li>
+            <li class="nav-links">
+              <a href="contact.html" tabindex="-1">Contact</a>
             </li>
             <li>
-              <button class="theme-btn" aria-pressed="false">
+              <button class="theme-btn" aria-pressed="false" tabindex="-1">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="16"
@@ -108,13 +110,15 @@
       <div class="hero">
         <div class="overlay-1"></div>
         <div class="overlay-2"></div>
-        <h1>Empowering Digital Journeys for Startups and Enterprises</h1>
+        <h1 class="animate">
+          Empowering Digital Journeys for Startups and Enterprises
+        </h1>
       </div>
 
       <section class="section">
-        <h2>Features</h2>
+        <h2 class="animate">Features</h2>
         <div class="features-grid">
-          <article class="feature-card">
+          <article class="feature-card animate">
             <h3>MVP Development</h3>
             <p>
               Turn your vision into a market-ready product with our agile MVP
@@ -122,7 +126,7 @@
               ideas efficiently for a strong market entry.
             </p>
           </article>
-          <article class="feature-card">
+          <article class="feature-card animate">
             <h3>Custom Software Development</h3>
             <p>
               Create bespoke software solutions designed to solve unique
@@ -130,7 +134,7 @@
               every step of development.
             </p>
           </article>
-          <article class="feature-card">
+          <article class="feature-card animate">
             <h3>SaaS Development</h3>
             <p>
               Develop robust SaaS platforms with our expertise in scalable cloud
@@ -141,9 +145,9 @@
         </div>
       </section>
       <section class="section">
-        <h2>Testimonials</h2>
+        <h2 class="animate">Testimonials</h2>
         <ul class="testimonials-flexbox">
-          <li class="testimonial-card">
+          <li class="testimonial-card animate">
             <blockquote cite="https://testimonial.to/">
               Lorem ipsum dolor sit amet consectetur adipisicing elit.
               Exercitationem iusto mollitia distinctio illo modi, suscipit
@@ -151,7 +155,7 @@
               perferendis adipisci sed repellat commodi minima quae?
             </blockquote>
           </li>
-          <li class="testimonial-card">
+          <li class="testimonial-card animate">
             <blockquote cite="https://www.lipsum.com/">
               Lorem, ipsum dolor sit amet consectetur adipisicing elit.
               Similique dolore fuga iure architecto ducimus eveniet dignissimos
@@ -159,7 +163,7 @@
               odio, rerum et blanditiis? Ad, reiciendis?
             </blockquote>
           </li>
-          <li class="testimonial-card">
+          <li class="testimonial-card animate">
             <blockquote cite="https://www.lipsum.com/">
               Lorem ipsum dolor sit amet consectetur, adipisicing elit. Pariatur
               quasi, odit illo maiores molestiae fugit vitae ea labore minima
@@ -172,6 +176,24 @@
     <footer>
       <p>&copy; 2026 Benison, Dev.</p>
     </footer>
+    <button class="top">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        fill="#fff"
+        class="bi bi-arrow-up-square"
+        viewBox="0 0 16 16"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M15 2a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1zM0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm8.5 9.5a.5.5 0 0 1-1 0V5.707L5.354 7.854a.5.5 0 1 1-.708-.708l3-3a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 5.707z"
+        />
+      </svg>
+    </button>
+    <script src="js/components/backToTop.js" type="module"></script>
+    <script src="js/components/observer.js" type="module"></script>
+    <script src="js/components/focus-trapper.js" type="module"></script>
     <script src="js/components/dark-mode.js" type="module"></script>
     <script src="js/components/navbar.js" type="module"></script>
   </body>
