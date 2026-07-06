@@ -205,13 +205,17 @@ table > thead th {
   width: 0;
 }
 /* Contact Page */
-.contact-form fieldset > input:user-invalid,
-.contact-form fieldset > textarea:user-invalid {
+.contact-form fieldset > input[aria-invalid="true"],
+.contact-form fieldset > textarea[aria-invalid="true"] {
   border: red 1px solid;
   color: red;
 }
 
-.contact-form fieldset > input:user-invalid::placeholder,
-.contact-form fieldset > textarea:user-invalid::placeholder {
+.contact-form fieldset > input[aria-invalid="true"]::placeholder,
+.contact-form fieldset > textarea[aria-invalid="true"]::placeholder {
   color: red;
+}
+
+.submit-btn:disabled {
+  background-color: #a64ddb;
 }
