@@ -142,31 +142,17 @@
   transition: 300ms;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
 }
 
 .card > h2 {
-  height: 100px;
+  height: 150px;
 }
 
 .card:hover {
   border: var(--color-primary) solid 1px;
   box-shadow: 0 0 5px 5px var(--color-accent);
   transform: translateY(-10px);
-}
-
-.card .card-content {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.card .card-content div:first-of-type {
-  flex-grow: 1;
-}
-
-.card .card-content .card-action {
-  flex-grow: 0;
-  margin-top: auto;
 }
 
 .highlighted {
@@ -381,7 +367,7 @@
 }
 
 .none {
-  display: none;
+  display: none !important;
 }
 
 .highlight {

@@ -134,32 +134,37 @@ table > thead th {
 }
 
 .team {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  justify-content: center;
+  align-items: center;
   text-align: center;
+  flex-wrap: wrap;
   gap: 2em;
 }
 
-.team > div {
+.team-card {
+  flex: 0 0 calc(30% - 1em);
   display: flex;
   flex-direction: column;
   position: relative;
 }
 
-.team figcaption {
+.team-card figcaption {
   color: var(--color-secondary-400);
 }
 
-.team img {
+.team-card img {
   border: var(--color-secondary-400) 1px solid;
+  width: 250px;
+  aspect-ratio: 1/1;
   transition: 300ms;
 }
 
-.team > div p:first-of-type {
+.team-card p:first-of-type {
   color: var(--color-secondary);
 }
 
-.team .social-icons {
+.team-card .social-icons {
   color: var(--color-secondary-400);
   background-color: rgb(12 12 12 / 70%);
   opacity: 0;
@@ -175,26 +180,14 @@ table > thead th {
   transition: 300ms;
 }
 
-.team > div:hover .social-icons {
+.team-card:hover .social-icons {
   opacity: 1;
   bottom: 0;
 }
 
-.team > div:hover img {
+.team-card:hover img {
   box-shadow: 0 0 5px 5px #a64ddb;
   translate: 0 -5px;
-}
-
-@media (width <= 900px) {
-  .team {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (width <= 600px) {
-  .team {
-    grid-template-columns: 1fr;
-  }
 }
 
 .read {

@@ -4,43 +4,58 @@
 // 421. On page load, read URL params, pre-fill controls, and apply filters to content
 // 422. Listen to popstate - back/forward restore previous search state
 
+import { fetchAllPosts } from "../utils.js";
+
 const input = document.querySelector("#search-input");
 const resetBtn = document.querySelector("#reset");
 
-const article1 = document.querySelector("#article1");
-const article2 = document.querySelector("#article2");
-const article3 = document.querySelector("#article3");
 const sectionContainer = document.querySelector("#services-grid");
-const contentNotFound = article3.parentElement.parentElement.lastElementChild;
+const contentNotFound = document.querySelector("#no-result");
+const cloneCard = document.querySelector("#clone-card");
 
-const article1Content = new String(article1.textContent);
-const article2Content = new String(article2.textContent);
-const article3Content = new String(article3.textContent);
+const addPost = async () => {
+  try {
+    const data = await fetchAllPosts();
+    data.forEach((each) => {
+      const card = cloneCard.cloneNode(true);
+      card.querySelector("h2").textContent = each.title;
+      card.querySelector(".card-content").textContent = each.body;
+      card.classList.remove("none");
+      card.removeAttribute("id");
+      sectionContainer.appendChild(card);
+    });
+
+    const queryString = window.location.search;
+
+    const urlParams = new URLSearchParams(queryString);
+
+    if (urlParams.has("q")) {
+      if (urlParams.q === "") return;
+
+      input.value = urlParams.get("q");
+      searchQuery();
+    }
+  } catch (err) {
+    console.log(err);
+  }
+};
 
 const searchQuery = () => {
   const re = new RegExp(String(input.value).toLowerCase());
-  if (!article1Content.toLowerCase().match(re)) {
-    article1.classList.add("none");
-  } else {
-    article1.classList.remove("none");
-  }
 
-  if (!article2Content.toLowerCase().match(re)) {
-    article2.classList.add("none");
-  } else {
-    article2.classList.remove("none");
-  }
+  const posts = document.querySelectorAll(".post");
 
-  if (!article3Content.toLowerCase().match(re)) {
-    article3.classList.add("none");
-  } else {
-    article3.classList.remove("none");
-  }
+  posts.forEach((each) => {
+    const content = each.textContent;
+    if (!content.toLowerCase().match(re)) {
+      each.classList.add("none");
+    } else {
+      each.classList.remove("none");
+    }
+  });
 
   if (
-    article1.classList.contains("none") &&
-    article2.classList.contains("none") &&
-    article3.classList.contains("none")
+    [...posts].map((each) => each.classList.contains("none")).every(Boolean)
   ) {
     contentNotFound.classList.remove("none");
   } else {
@@ -71,3 +86,5 @@ input.addEventListener("keyup", (event) => {
   // sectionContainer.innerHTML = newText;
   searchQuery();
 });
+
+addPost();
