@@ -1,0 +1,224 @@
+/* Home Page */
+.hero {
+  background-image: url("https://picsum.photos/id/541/1440/900");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.hero > .overlay-1 {
+  width: 100%;
+  height: 20vh;
+  background-image: linear-gradient(var(--color-bg) 25%, transparent 100%);
+  position: absolute;
+  top: 0;
+}
+
+.hero > .overlay-2 {
+  width: 100%;
+  height: 20vh;
+  background-image: linear-gradient(transparent 50%, var(--color-bg) 100%);
+  position: absolute;
+  bottom: 0;
+}
+
+.hero > h1 {
+  color: #d6d6d6;
+}
+
+/* About Page */
+.about {
+  text-align: center;
+}
+
+.contact {
+  display: grid;
+  gap: 2em;
+}
+
+.lighthouse {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(10px);
+  z-index: -1;
+  opacity: 0;
+}
+
+.lighthouse > .img-container {
+  width: 600px;
+  aspect-ratio: 1/1;
+}
+
+.lighthouse > .img-container > img {
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (width <= 900px) {
+  .team {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lighthouse > .img-container {
+    width: 550px;
+  }
+}
+
+@media (width <= 768px) {
+  .team {
+    grid-template-columns: 1fr;
+  }
+  .lighthouse > .img-container {
+    width: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade {
+    animation: fade-in 300ms ease-in 1;
+  }
+}
+
+/* Services Page */
+.col-1 {
+  border-right: var(--color-primary) 1px solid;
+  padding-right: 1em;
+}
+
+.col-2 {
+  border-right: var(--color-primary) 1px solid;
+  padding-right: 1em;
+  padding-left: 1em;
+}
+
+.col-3 {
+  border-right: var(--color-primary) 1px solid;
+  padding-right: 1em;
+  padding-left: 1em;
+}
+
+.col-4 {
+  padding-left: 1em;
+}
+
+table th,
+table td {
+  text-align: center;
+}
+
+table > thead th {
+  border-bottom: var(--color-primary) 1px solid;
+  padding-bottom: 1em;
+}
+
+.table {
+  display: grid;
+  place-content: center;
+}
+
+/* Team Page */
+.text-center {
+  text-align: center;
+}
+
+.team {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  flex-wrap: wrap;
+  gap: 2em;
+}
+
+.team-card {
+  flex: 0 0 calc(30% - 1em);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.team-card figcaption {
+  color: var(--color-secondary-400);
+}
+
+.team-card img {
+  border: var(--color-secondary-400) 1px solid;
+  width: 250px;
+  aspect-ratio: 1/1;
+  transition: 300ms;
+}
+
+.team-card p:first-of-type {
+  color: var(--color-secondary);
+}
+
+.team-card .social-icons {
+  color: var(--color-secondary-400);
+  background-color: rgb(12 12 12 / 70%);
+  opacity: 0;
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2em;
+  padding: 0.5em;
+  transition: 300ms;
+}
+
+.social-icons:has(a:focus) {
+  opacity: 1;
+  bottom: 0;
+}
+
+.team-card:hover .social-icons {
+  opacity: 1;
+  bottom: 0;
+}
+
+.team-card:hover img {
+  box-shadow: 0 0 5px 5px #a64ddb;
+  translate: 0 -5px;
+}
+
+.read {
+  height: 10px;
+  position: fixed;
+  top: 0;
+  background-color: #a64ddb;
+  width: 0;
+}
+/* Contact Page */
+.contact-form fieldset > input[aria-invalid="true"],
+.contact-form fieldset > textarea[aria-invalid="true"] {
+  border: red 1px solid;
+  color: red;
+}
+
+.contact-form fieldset > input[aria-invalid="true"]::placeholder,
+.contact-form fieldset > textarea[aria-invalid="true"]::placeholder {
+  color: red;
+}
+
+.submit-btn:disabled {
+  background-color: #a64ddb;
+}
+
+.submit-success {
+  background-color: greenyellow !important;
+  color: black !important;
+}
