@@ -62,6 +62,10 @@ class FormValidator {
           }
 
           btn.removeAttribute("disabled");
+          btn.classList.add("submit-success");
+          setTimeout(() => {
+            btn.classList.remove("submit-success");
+          }, 1500);
         }, 1500);
       },
       true,

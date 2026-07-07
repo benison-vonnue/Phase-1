@@ -25,6 +25,12 @@ containers.forEach((each) => {
   h2.addEventListener("click", () => {
     teamContainer.classList.toggle("none");
   });
+  h2.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      teamContainer.classList.toggle("none");
+    }
+  });
 });
 
 lighthouse.addEventListener("click", () => {

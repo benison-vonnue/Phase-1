@@ -1,6 +1,6 @@
 const items = document.querySelectorAll(".animate");
 
-const callback = (entries, observer) => {
+const callback = (entries) => {
   entries.forEach((each) => {
     if (each.isIntersecting) {
       each.target.classList.add("fade");

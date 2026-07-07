@@ -180,6 +180,11 @@ table > thead th {
   transition: 300ms;
 }
 
+.social-icons:has(a:focus) {
+  opacity: 1;
+  bottom: 0;
+}
+
 .team-card:hover .social-icons {
   opacity: 1;
   bottom: 0;
@@ -211,4 +216,9 @@ table > thead th {
 
 .submit-btn:disabled {
   background-color: #a64ddb;
+}
+
+.submit-success {
+  background-color: greenyellow !important;
+  color: black !important;
 }

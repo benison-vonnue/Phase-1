@@ -33,7 +33,7 @@ const usersData = async () => {
   try {
     const data = await fetchUsers();
     const cleanData = data.map((user) => {
-      const { id, name, username, email, phone } = user;
+      const { id, name, username } = user;
       const imgSrc = `https://picsum.photos/id/${120 + id}/800/800`;
       return { id, name, username, imgSrc };
     });

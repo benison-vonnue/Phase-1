@@ -75,7 +75,7 @@ resetBtn.addEventListener("click", () => {
   input.dispatchEvent(keyupEvent);
 });
 
-input.addEventListener("keyup", (event) => {
+input.addEventListener("keyup", () => {
   history.pushState({ q: input.value }, "", `?q=${input.value}`);
 
   // const searchText = event.target.value;
