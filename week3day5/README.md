@@ -17,21 +17,21 @@ Used Following Sites as References to Build the Project -
 - [Lorem](https://www.lipsum.com/)
 - [Picsum](https://picsum.photos/)
 
-### [Link to Live Site](https://week2-project-css.netlify.app/)
+### [Link to Live Site](https://week3-project-js.netlify.app/)
 
 ### Screenshots
 
 #### Home Page
-![Home Page](https://week2-project-css.netlify.app/images/Index.png)
+![Home Page](https://week3-project-js.netlify.app/images/Home.png)
 
 #### About Page
-![About Page](https://week2-project-css.netlify.app/images/About.png)
+![About Page](https://week3-project-js.netlify.app/images/About.png)
 
 #### Services Page
-![Services Page](https://week2-project-css.netlify.app/images/Services.png)
+![Services Page](https://week3-project-js.netlify.app/images/Services.png)
 
 #### Team Page
-![Team Page](https://week2-project-css.netlify.app/images/Team.png)
+![Team Page](https://week3-project-js.netlify.app/images/Team.png)
 
 #### Contact Page
-![Contact Page](https://week2-project-css.netlify.app/images/Contact.png)
+![Contact Page](https://week3-project-js.netlify.app/images/Contact.png)
