@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+    <title>MutationObserver & ResizeObserver</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      *,
+      *::after,
+      *::before {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      #article-container {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+      article {
+        width: 800px;
+      }
+      #overlay-log {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 300px;
+        z-index: 2;
+        padding: 4px 2px;
+        background-color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="article-container"></main>
+    <div id="overlay-log"></div>
+    <script src="mutation.js"></script>
+  </body>
+</html>

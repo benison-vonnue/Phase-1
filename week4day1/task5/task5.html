@@ -1,0 +1,135 @@
+<!doctype html>
+<html>
+  <head>
+    <title>IntersectionObserver - Advanced</title>
+    <style>
+      *,
+      *::after,
+      *::before {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background-color: #0f0f0f;
+        color: #f0f0f0;
+      }
+      h1 {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background-color: #0f0f0f;
+      }
+      #gallery {
+        margin-top: 4rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: 3rem;
+      }
+      .image-container {
+        width: 800px;
+        aspect-ratio: 1/1;
+        border-radius: 20px;
+        overflow: hidden;
+      }
+
+      .stat-container {
+        width: 800px;
+        aspect-ratio: 1/1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .image-container > img {
+        width: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+      /* .io-debug-overlay { */
+      /*   position: fixed; */
+      /*   pointer-events: none; /* Prevents breaking page clicks */
+      /*   z-index: 99999; */
+      /*   left: 0; */
+      /*   right: 0; */
+      /*   border: 4px dashed blue; */
+      /**/
+      /*   /* Match these values exactly to your JavaScript rootMargin settings */
+      /*   top: 100px; /* Inverted from negative top margin */
+      /*   bottom: 0px; /* Inverted from negative bottom margin */
+      /**/
+      /*   background-color: rgba(0, 0, 255, 0.05); */
+      /* } */
+    </style>
+  </head>
+  <body>
+    <h1>Intersection Observer - <span></span></h1>
+    <section id="gallery">
+      <h2>Image 1</h2>
+      <div class="image-container">
+        <img
+          src=""
+          alternate="image from picsum"
+          data-src="https://picsum.photos/id/300/800"
+        />
+      </div>
+      <h2>Image 2</h2>
+      <div class="image-container">
+        <img
+          src=""
+          alternate="image from picsum"
+          data-src="https://picsum.photos/id/301/800"
+        />
+      </div>
+      <h2>Image 3</h2>
+      <div class="image-container">
+        <img
+          src=""
+          alternate="image from picsum"
+          data-src="https://picsum.photos/id/302/800"
+        />
+      </div>
+      <h2>Image 4</h2>
+      <div class="image-container">
+        <img
+          src=""
+          alternate="image from picsum"
+          data-src="https://picsum.photos/id/307/800"
+        />
+      </div>
+      <h2>Image 5</h2>
+      <div class="image-container">
+        <img
+          src=""
+          alternate="image from picsum"
+          data-src="https://picsum.photos/id/304/800"
+        />
+      </div>
+      <h2>Image 6</h2>
+      <div class="image-container">
+        <img
+          src=""
+          alternate="image from picsum"
+          data-src="https://picsum.photos/id/305/800"
+        />
+      </div>
+      <h2>Image 7</h2>
+      <div class="image-container">
+        <img
+          src=""
+          alternate="image from picsum"
+          data-src="https://picsum.photos/id/306/800"
+        />
+      </div>
+      <h2>Stat Section</h2>
+      <div class="stat-container">
+        <h3>0</h3>
+      </div>
+    </section>
+    <div class="io-debug-overlay"></div>
+    <script src="task5.js" type="module"></script>
+  </body>
+</html>
