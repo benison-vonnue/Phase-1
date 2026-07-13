@@ -15,10 +15,18 @@ canvas.style.height = "400px";
 ctx.scale(dpr, dpr);
 
 const data = [
-  { label: "Q1", value: 45000 },
-  { label: "Q2", value: 62000 },
-  { label: "Q3", value: 58000 },
-  { label: "Q4", value: 71000 },
+  { label: "Jan", value: 45000 },
+  { label: "Feb", value: 62000 },
+  { label: "Mar", value: 58000 },
+  { label: "April", value: 71000 },
+  { label: "May", value: 34000 },
+  { label: "Jun", value: 23000 },
+  { label: "Jul", value: 24000 },
+  { label: "Aug", value: 25000 },
+  { label: "Sept", value: 31000 },
+  { label: "Oct", value: 34000 },
+  { label: "Nov", value: 38000 },
+  { label: "Dec", value: 42000 },
 ];
 
 const padding = { top: 40, right: 40, bottom: 60, left: 60 };
@@ -170,3 +178,7 @@ function redrawChart() {
     ctx.fillText(tooltipText, barX + barWidth / 2, tooltipY + 20);
   }
 }
+
+const downloadBtn = document.querySelector("a");
+
+downloadBtn.setAttribute("href", canvas.toDataURL());
