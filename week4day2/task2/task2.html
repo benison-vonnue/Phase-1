@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clipboard, Notifications & Geolocation</title>
+  </head>
+  <body>
+    <pre>
+  <code> # Greet the user print("Hello, World!") </code>
+  <code>
+    # Ask for the user's name name = input("What is your name? ")
+    print(f"Welcome, {name}!")
+  </code>
+  <code>
+    # Simple arithmetic calculation num1 = float(input("Enter first number: "))
+    num2 = float(input("Enter second number: ")) result = num1 + num2
+    print(f"The sum of {num1} and {num2} is {result}")
+  </code>
+  </pre>
+    <!-- Example of native HTML5 dialog alert -->
+    <dialog id="copyAlert">
+      <p>Do you want copy</p>
+      <button id="copyYes">Yes</button>
+      <button id="copyNo">No</button>
+    </dialog>
+
+    <button id="copyAll">Copy to clipboard</button>
+
+    <form id="form" method="post" action="/">
+      <input id="name" name="name" />
+      <input id="long" name="long" type="text" placeholder="longitude" />
+      <input id="lat" name="lat" type="text" placeholder="langitude" />
+      <input type="submit" />
+    </form>
+
+    <button id="share-web">Share Page</button>
+    <script src="adApis.js"></script>
+  </body>
+</html>

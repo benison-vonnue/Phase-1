@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>requestAnimationFrame & Animation Performance</title>
+    <style>
+      *,
+      *::after,
+      *::before {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      section {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        will-change: transform;
+      }
+
+      .progress-bar {
+        display: block;
+      }
+
+      .two {
+        flex-direction: row;
+      }
+
+      .two > div {
+        width: 50vw;
+        height: 100%;
+      }
+
+      .box {
+        width: 100px;
+        height: 100px;
+        background-color: lightblue;
+      }
+
+      .box1 {
+        position: relative;
+        animation: box1 infinite 1s;
+      }
+
+      .box2 {
+        animation: box2 infinite 1s;
+      }
+
+      @keyframes box1 {
+        0% {
+          top: 0;
+        }
+        100% {
+          top: 100vh;
+        }
+      }
+
+      @keyframes box2 {
+        100% {
+          transform: translateY(100vh);
+        }
+      }
+
+      #progress-bar {
+        height: 10px;
+        width: 0;
+        background-color: lightgreen;
+        transition: width 0.4s ease-out;
+        -moz-transition: width 0.4s ease-out;
+        -webkit-transition: width 0.4s ease-out;
+        will-change: transform;
+      }
+    </style>
+  </head>
+  <body>
+    <section id="count">0</section>
+    <section class="progress-bar">
+      <div id="progress-bar"></div>
+    </section>
+    <section class="two">
+      <div>
+        <div class="box box1"></div>
+      </div>
+      <div>
+        <div class="box box2"></div>
+      </div>
+    </section>
+    <script src="anim.js"></script>
+  </body>
+</html>
