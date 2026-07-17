@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>requestAnimationFrame Animation Loop</title>
+    <style>
+      *,
+      *::after,
+      *::before {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      section {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+      }
+      #canvas {
+        width: 100vw;
+        height: 100vh;
+        /* image-rendering: pixelated; */
+      }
+    </style>
+  </head>
+  <body>
+    <section>
+      <div id="counter">0</div>
+    </section>
+    <section>
+      <canvas id="canvas"></canvas>
+    </section>
+    <script src="task2.js"></script>
+  </body>
+</html>
