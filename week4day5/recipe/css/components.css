@@ -139,8 +139,19 @@
   border-radius: 10px;
   overflow: hidden;
   cursor: pointer;
+  animation: fadeIn 150ms ease-in;
 }
 
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 /* .recipe-card .image-container { */
 /*   overflow: hidden; */
 /* } */

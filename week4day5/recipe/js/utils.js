@@ -74,3 +74,17 @@ export const fetchFilterRecipesForCard = async (filterState) => {
     console.error(e);
   }
 };
+
+export const fetchRecipeOfId = async (id) => {
+  try {
+    let data = await fetchRecipes();
+    return data.find((recipe) => recipe.id === parseInt(id));
+  } catch (e) {}
+};
+
+export const fetchFavRecipes = async (favs) => {
+  try {
+    let data = await fetchRecipes();
+    return data.filter((recipe) => favs.includes(recipe.id));
+  } catch (e) {}
+};

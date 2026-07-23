@@ -15,8 +15,10 @@ import { filterStore } from "../stores/filter.js";
 
 export const FilterButtonContainer = () => {
   const nav = document.createElement("nav");
+  const divLeft = document.createElement("div");
+  divLeft.classList.add("filter-btn-container");
   mealTypes.forEach((each) => {
-    nav.appendChild(
+    divLeft.appendChild(
       FilterButton(
         each,
         "mealType" in filterStore.state
@@ -25,6 +27,12 @@ export const FilterButtonContainer = () => {
       ),
     );
   });
+  const divRight = document.createElement("a");
+  divRight.classList.add("fav-btn");
+  divRight.textContent = "Your Favourites";
+  divRight.setAttribute("href", "/favs");
+  nav.appendChild(divLeft);
+  nav.appendChild(divRight);
   filterStore.subscribe(nav, FilterButtonContainer);
   return nav;
 };
