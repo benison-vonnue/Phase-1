@@ -1,5 +1,8 @@
 export const filterStore = {
   state: {},
+  getState() {
+    return this.state;
+  },
   listener: [],
   setState(key, val) {
     this.state[key] = val;

@@ -7,7 +7,17 @@
   "type": "ejs",
   "main": "index.html",
   "scripts": {
-    "test": "jest",
+    "test": "jest --coverage",
     "dev": "live-server --entry-file=index.html"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.0.1",
+    "@babel/preset-env": "^8.0.2",
+    "babel-jest": "^30.4.1",
+    "jest": "^30.4.2",
+    "jest-environment-jsdom": "^30.4.1"
+  },
+  "dependencies": {
+    "@babel/preset-typescript": "^8.0.1"
   }
 }

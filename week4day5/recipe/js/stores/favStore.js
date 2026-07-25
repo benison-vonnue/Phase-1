@@ -2,6 +2,10 @@ export const favStore = {
   state: JSON.parse(
     localStorage.getItem("fav") ? localStorage.getItem("fav") : `[]`,
   ),
+  getState: () =>
+    JSON.parse(
+      localStorage.getItem("fav") ? localStorage.getItem("fav") : `[]`,
+    ),
   listener: [],
   setState(val) {
     if (this.state.includes(val)) {
