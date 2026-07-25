@@ -1,0 +1,26 @@
+import { Heading } from "../components/heading.js";
+import { FilterButtonContainer } from "../components/filterButtonContainer.js";
+import { Divider } from "../components/divider.js";
+import { MainContentContainer } from "../components/mainContentContainer.js";
+import { filterStore } from "../stores/filter.js";
+
+export const HomePage = () => {
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (Object.values(filterStore.state)[0]) {
+        const keys = Object.keys(filterStore.state);
+        keys.map((each) => {
+          filterStore.setState(each, null);
+        });
+      }
+    }
+  });
+  const documentFragment = document.createDocumentFragment();
+  const header = document.createElement("header");
+  header.appendChild(Heading());
+  header.appendChild(FilterButtonContainer());
+  documentFragment.appendChild(header);
+  documentFragment.appendChild(Divider());
+  documentFragment.appendChild(MainContentContainer());
+  return documentFragment;
+};

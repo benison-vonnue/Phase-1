@@ -1,0 +1,14 @@
+import { ImageContainer } from "./imageContainer.js";
+import { RecipeCardContent } from "./recipeCardContent.js";
+
+export const RecipeCard = (data) => {
+  const div = document.createElement("a");
+  div.classList.add("recipe-card");
+  div.setAttribute("href", `/recipe/${data.id}`);
+
+  div.appendChild(ImageContainer(data.image));
+
+  div.appendChild(RecipeCardContent(data.name, data.reviewCount));
+
+  return div;
+};
