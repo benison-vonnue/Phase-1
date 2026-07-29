@@ -1,0 +1,15 @@
+{
+  "name": "task7",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "task7.js",
+  "scripts": {
+    "test": "test"
+  },
+  "dependencies": {
+    "@types/node": "^26.1.2"
+  }
+}
