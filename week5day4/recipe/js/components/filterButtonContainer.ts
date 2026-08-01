@@ -1,0 +1,38 @@
+import { FilterButton } from "./filterButton";
+
+const mealTypes = [
+  "Breakfast",
+  "Lunch",
+  "Dinner",
+  "Snack",
+  "Dessert",
+  "Side Dish",
+  "Appetizer",
+  "Beverage",
+];
+
+import { filterStore } from "../stores/filter";
+
+export const FilterButtonContainer = () => {
+  const nav = document.createElement("nav");
+  const divLeft = document.createElement("div");
+  divLeft.classList.add("filter-btn-container");
+  mealTypes.forEach((each) => {
+    divLeft.appendChild(
+      FilterButton(
+        each,
+        "mealType" in filterStore.state
+          ? filterStore.state.mealType === each
+          : false,
+      ),
+    );
+  });
+  const divRight = document.createElement("a");
+  divRight.classList.add("fav-btn");
+  divRight.textContent = "Your Favourites";
+  divRight.setAttribute("href", "/favs");
+  nav.appendChild(divLeft);
+  nav.appendChild(divRight);
+  filterStore.subscribe(nav, FilterButtonContainer);
+  return nav;
+};
