@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "module": "ES2022",
+    "target": "ES2022",
+    "declaration": true,
+    "strict": true,
+    "paths":{
+      "@utils/*":["./src/utlls/*"],
+      "@components/*":["./src/components/*"] 
+    }
+  }
+}
