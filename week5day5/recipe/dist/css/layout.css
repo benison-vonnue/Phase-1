@@ -1,0 +1,60 @@
+main {
+  display: flex;
+  flex-direction: column;
+  max-width: 1256px;
+  padding: 15px 10px;
+  margin: 0 auto;
+  height: 100%;
+  gap: 20px;
+}
+
+h1 {
+  font-size: 64px;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav .filter-btn-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+nav .fav-btn {
+  background-color: var(--color-secondary);
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+}
+
+.recipe-card-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.not-found {
+  grid-column: 1/-1;
+  padding: 60px;
+  font-weight: 600;
+  text-align: center;
+  text-transform: "capitalize";
+  font-size: 46px;
+  color: var(--color-secondary);
+}
