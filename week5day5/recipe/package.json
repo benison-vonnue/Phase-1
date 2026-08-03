@@ -9,7 +9,8 @@
   "scripts": {
     "test": "jest --coverage",
     "dev": "cd dist && live-server --entry-file=dist/index.html",
-    "build": "tsc"
+    "build": "tsc",
+    "eslint": "npx eslint . --ignore-pattern 'coverage/**'"
   },
   "devDependencies": {
     "@babel/core": "^8.0.1",
