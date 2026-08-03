@@ -1,3 +1,13 @@
+/*
+ *  Fav Store is defined
+ *
+ *  It has state, getState, listener, setState, subscribe function
+ *
+ *  Listener contains all elements that needs to rendered when state changes
+ *
+ *  subscribe add elements to listener
+ * */
+
 export interface FavStore {
   state: number[];
   getState: () => number[];

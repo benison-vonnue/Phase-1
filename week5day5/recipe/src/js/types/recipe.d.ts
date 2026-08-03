@@ -1,4 +1,11 @@
+/*
+ * All Types of Difficulties Defined Here
+ * */
 export type DifficultType = "Easy" | "Medium" | "Hard";
+
+/*
+ * All Meal Types are Defined Here
+ * */
 
 export type MealType =
   | "Breakfast"
@@ -9,6 +16,10 @@ export type MealType =
   | "Side Dish"
   | "Appetizer"
   | "Beverage";
+
+/*
+ *  Recipe Data Object is defined
+ * */
 
 export interface Recipe {
   id: number;
@@ -28,6 +39,10 @@ export interface Recipe {
   reviewCount: number;
   mealType: MealType[];
 }
+
+/*
+ * Recipe Response Object is Defined
+ * */
 
 export interface RecipeResponse {
   recipes: Recipe[];
